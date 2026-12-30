@@ -12,6 +12,8 @@
   const openSurpriseBtn = document.getElementById("open-surprise-btn");
   const backToCoverBtn = document.getElementById("back-to-cover-btn");
   const welcomeChipsEl = document.getElementById("wc-chips");
+  const acceptBouquetBtn = document.getElementById("accept-bouquet-btn");
+  const bouquetAccepted = document.getElementById("bouquet-accepted");
   const envelopeCard = document.getElementById("envelope-card");
   const letterPaper = document.getElementById("letter-paper");
   const heartFireworkBtn = document.getElementById("heart-firework-btn");
@@ -222,6 +224,17 @@
       gallerySection.hidden = true;
     }
 
+    // Rose Bouquet Gift
+    if (cfg.bouquet) {
+      document.getElementById("bq-eyebrow").textContent = cfg.bouquet.eyebrow;
+      document.getElementById("bq-heading").textContent = cfg.bouquet.heading;
+      document.getElementById("bq-img").src = cfg.bouquet.image;
+      document.getElementById("bq-subtitle").textContent = cfg.bouquet.subtitle;
+      document.getElementById("bq-btn-text").textContent = cfg.bouquet.buttonText;
+      document.getElementById("bq-acc-title").textContent = cfg.bouquet.acceptedTitle;
+      document.getElementById("bq-acc-msg").textContent = cfg.bouquet.acceptedMessage;
+    }
+
     // Love Letter
     document.getElementById("letter-greeting").textContent = cfg.reveal.letterGreeting;
     const letterBody = document.getElementById("letter-body");
@@ -294,6 +307,12 @@
   }
 
   function resetRevealState() {
+    // Reset rose bouquet gift
+    if (acceptBouquetBtn && bouquetAccepted) {
+      acceptBouquetBtn.style.display = "";
+      bouquetAccepted.hidden = true;
+    }
+
     // Re-seal the love letter card
     envelopeCard.style.display = "";
     envelopeCard.setAttribute("aria-expanded", "false");
@@ -332,6 +351,22 @@
     e.stopPropagation();
     enterWelcomeMode();
   });
+
+  if (acceptBouquetBtn) {
+    acceptBouquetBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const rect = acceptBouquetBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      createHeartBurst(cx, cy - 60);
+      setTimeout(() => createBurst(cx - 80, cy - 110, 36, false), 180);
+      setTimeout(() => createBurst(cx + 80, cy - 110, 36, false), 320);
+
+      acceptBouquetBtn.style.display = "none";
+      bouquetAccepted.hidden = false;
+      showToast("Roses for my Baba! 🌹❤️");
+    });
+  }
 
   envelopeCard.addEventListener("click", (e) => {
     e.stopPropagation();
