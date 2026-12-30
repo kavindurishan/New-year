@@ -698,13 +698,10 @@ body {
 
 .letter-ornament {
   text-align: center;
-  background: linear-gradient(90deg, #c81d38, #ff4d6d, #e07a5f, #ff4d6d, #c81d38);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-size: 0.92rem;
+  color: var(--red-main);
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   margin-bottom: 1.4rem;
 }
 
@@ -712,11 +709,9 @@ body {
   font-family: var(--font-script);
   font-size: clamp(2.25rem, 6vw, 2.85rem);
   font-weight: 400;
-  line-height: 1.15;
-  background: linear-gradient(120deg, #9b1328 0%, #e63950 48%, #ff5c7c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  line-height: 1.2;
+  color: var(--red-main);
+  text-shadow: 0 3px 12px rgba(200, 29, 56, 0.14);
   margin-bottom: 1.2rem;
 }
 
@@ -767,10 +762,8 @@ body {
 .letter-signature {
   font-family: var(--font-script);
   font-size: 2.5rem;
-  background: linear-gradient(120deg, #b91c34, #ff4d6d);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--red-main);
+  text-shadow: 0 3px 12px rgba(200, 29, 56, 0.14);
   margin-top: 0.15rem;
 }
 
