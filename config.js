@@ -4,30 +4,22 @@
 // ============================================================
 
 const SITE_CONFIG = {
-  // Her name or cute nickname (e.g. "Bae ❤️🌍", "Baba")
+  // Her name or cute nickname
   gfName: "Bae ❤️🌍",
 
-  // Your name (shown on the portrait & at the bottom of the letter)
+  // Your name (shown at the bottom of the letter)
   yourName: "Yours Forever",
-
-  // Target midnight time (Sri Lanka time is +05:30)
-  // Format: YYYY-MM-DDTHH:MM:SS+05:30
-  targetDate: "2027-01-01T00:00:00+05:30",
-
-  // Set this to false before sending the final link to her!
-  // While true, a small button at the bottom lets you preview the midnight reveal anytime.
-  showPreviewButton: true,
 
   // -------------------- PHOTOS --------------------
   photos: {
-    // Two couple portraits shown on the Countdown & Reveal header
+    // Two couple portraits shown on the Welcome Cover & Celebration header
     herPhoto: "images/her.jpg",
     herCaption: "My Favorite Smile",
 
     yourPhoto: "images/us.jpg",
     yourCaption: "Us Forever",
 
-    // Polaroid Memory Gallery shown on the Midnight Reveal page
+    // Polaroid Memory Gallery shown on the Celebration page
     galleryHeading: "Our Favorite Moments",
     galleryEyebrow: "24 Memories • 2026 → 2027",
     gallery: [
@@ -58,16 +50,20 @@ const SITE_CONFIG = {
     ]
   },
 
-  // Countdown screen text (shown before midnight)
-  countdown: {
-    badge: "Counting Down to 2027",
-    headline: "Another year of us is almost here,",
-    subtitle: "Every second brings me closer to welcoming 2027 with you.",
-    lockedMessage: "A special New Year letter unlocks at 12:00 AM",
-    lockedToast: "Just a little longer... it unlocks at midnight! ❤️",
+  // Welcome Cover screen (first thing she sees when she opens the link!)
+  welcome: {
+    badge: "January 1, 2027 • For You",
+    headline: "A New Year Surprise for",
+    subtitle: "You made my 2026 unforgettable. Ready to step into 2027 together, Baba?",
+    buttonText: "Open Your 2027 Surprise",
+    highlights: [
+      { icon: "💌", label: "A Love Letter" },
+      { icon: "📸", label: "24 Memories" },
+      { icon: "🤞", label: "3 Promises" }
+    ]
   },
 
-  // Midnight Reveal screen text (shown at 12:00 AM Jan 1, 2027)
+  // Celebration screen text (shown when she taps to open the surprise!)
   reveal: {
     badge: "January 1, 2027",
     title: "Happy New Year",
