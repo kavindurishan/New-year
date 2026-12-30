@@ -8,7 +8,7 @@ const SITE_CONFIG = {
   gfName: "Bae ❤️🌍",
 
   // Your name (shown at the bottom of the letter)
-  yourName: "Yours Forever",
+  yourName: "Yours Forever ❤️",
 
   // -------------------- PHOTOS --------------------
   photos: {
@@ -70,14 +70,14 @@ const SITE_CONFIG = {
     year: "2027",
     subtitle: "To the person who made my 2026 unforgettable.",
     envelopePrompt: "Tap to open your New Year letter",
-    letterGreeting: "My Dearest Baba,",
+    letterGreeting: "My Dearest Baba, ❤️🌍",
     letterParagraphs: [
-      "As the clock strikes midnight and we step into 2027, the only thing on my mind is how lucky I am to have you by my side.",
-      "Thank you for every laugh, every late-night talk, every smile, and every quiet moment we shared in 2026. You turned ordinary days into my favorite memories.",
-      "I don't know everything 2027 has in store for us, but I know I want to face every single day of it holding your hand. Here's to more adventures, more late-night cravings, more inside jokes, and even more love.",
-      "Happy New Year, Baba. Thank you for being mine."
+      "As the clock strikes midnight and we step into 2027 ✨🎆, the only thing on my mind is how lucky I am to have you by my side. 🤍❤️",
+      "Thank you for every laugh 😊, every late-night talk 🌙💬, every smile, and every quiet moment we shared in 2026. You turned ordinary days into my favorite memories. 🌹💫",
+      "I don't know everything 2027 has in store for us, but I know I want to face every single day of it holding your hand. 🤝❤️ Here's to more adventures ✈️🌅, more late-night cravings 🍕☕, more inside jokes 😂, and even more love. 💖✨",
+      "🎉 Happy New Year, Baba! ❤️🌍 Thank you for being mine. 🥰💞"
     ],
-    letterSignOff: "Always & Forever,",
+    letterSignOff: "Always & Forever, 💌",
   },
 
   // Interactive "2027 Promises" cards (she taps each heart to reveal!)
