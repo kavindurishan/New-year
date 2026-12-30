@@ -14,6 +14,9 @@
   const welcomeChipsEl = document.getElementById("wc-chips");
   const acceptBouquetBtn = document.getElementById("accept-bouquet-btn");
   const bouquetAccepted = document.getElementById("bouquet-accepted");
+  const bouquetFullscreen = document.getElementById("bouquet-fullscreen");
+  const bouquetFsImg = document.getElementById("bouquet-fs-img");
+  const bouquetFsClose = document.getElementById("bouquet-fs-close");
   const envelopeCard = document.getElementById("envelope-card");
   const letterPaper = document.getElementById("letter-paper");
   const heartFireworkBtn = document.getElementById("heart-firework-btn");
@@ -99,6 +102,10 @@
   }, { passive: true });
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && bouquetFullscreen && !bouquetFullscreen.hidden) {
+      bouquetFullscreen.hidden = true;
+      return;
+    }
     if (lightbox.hidden) return;
     if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowLeft") showLightboxAt(currentLightboxIndex - 1);
@@ -229,6 +236,7 @@
       document.getElementById("bq-eyebrow").textContent = cfg.bouquet.eyebrow;
       document.getElementById("bq-heading").textContent = cfg.bouquet.heading;
       document.getElementById("bq-img").src = cfg.bouquet.image;
+      if (bouquetFsImg) bouquetFsImg.src = cfg.bouquet.image;
       document.getElementById("bq-subtitle").textContent = cfg.bouquet.subtitle;
       document.getElementById("bq-btn-text").textContent = cfg.bouquet.buttonText;
       document.getElementById("bq-acc-title").textContent = cfg.bouquet.acceptedTitle;
@@ -312,6 +320,9 @@
       acceptBouquetBtn.style.display = "";
       bouquetAccepted.hidden = true;
     }
+    if (bouquetFullscreen) {
+      bouquetFullscreen.hidden = true;
+    }
 
     // Re-seal the love letter card
     envelopeCard.style.display = "";
@@ -364,6 +375,25 @@
 
       acceptBouquetBtn.style.display = "none";
       bouquetAccepted.hidden = false;
+
+      if (bouquetFullscreen) {
+        bouquetFullscreen.hidden = false;
+      }
+    });
+  }
+
+  if (bouquetFullscreen) {
+    bouquetFullscreen.addEventListener("click", (e) => {
+      e.stopPropagation();
+      bouquetFullscreen.hidden = true;
+      showToast("Roses for my Baba! 🌹❤️");
+    });
+  }
+
+  if (bouquetFsClose) {
+    bouquetFsClose.addEventListener("click", (e) => {
+      e.stopPropagation();
+      bouquetFullscreen.hidden = true;
       showToast("Roses for my Baba! 🌹❤️");
     });
   }
