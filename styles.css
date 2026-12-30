@@ -619,6 +619,67 @@ body {
   font-weight: 500;
 }
 
+/* Frameless Fullscreen Bouquet View */
+.bouquet-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: #f9efee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  animation: fadeIn 0.35s ease forwards;
+}
+
+.bouquet-fullscreen[hidden] {
+  display: none;
+}
+
+.bouquet-fullscreen img {
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100svh;
+  object-fit: contain;
+  display: block;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  animation: bouquetBloom 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bouquetBloom {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.bouquet-fs-close {
+  position: fixed;
+  top: 1.15rem;
+  right: 1.15rem;
+  z-index: 72;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(200, 29, 56, 0.12);
+  color: var(--red-main);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.bouquet-fs-close:hover {
+  background: rgba(200, 29, 56, 0.22);
+  transform: scale(1.08);
+}
+
 /* ==================== INTERACTIVE ENVELOPE & LETTER ==================== */
 
 .letter-section {
