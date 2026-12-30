@@ -6,22 +6,18 @@
   const cfg = window.SITE_CONFIG || SITE_CONFIG;
 
   // -------------------- DOM REFERENCES --------------------
-  const countdownView = document.getElementById("countdown-view");
+  const welcomeView = document.getElementById("welcome-view");
   const revealView = document.getElementById("reveal-view");
 
-  const daysEl = document.getElementById("days");
-  const hoursEl = document.getElementById("hours");
-  const minutesEl = document.getElementById("minutes");
-  const secondsEl = document.getElementById("seconds");
-
-  const lockedTeaser = document.getElementById("locked-teaser");
+  const openSurpriseBtn = document.getElementById("open-surprise-btn");
+  const backToCoverBtn = document.getElementById("back-to-cover-btn");
+  const welcomeChipsEl = document.getElementById("wc-chips");
   const envelopeCard = document.getElementById("envelope-card");
   const letterPaper = document.getElementById("letter-paper");
   const heartFireworkBtn = document.getElementById("heart-firework-btn");
   const promisesGrid = document.getElementById("promises-grid");
   const photoGallery = document.getElementById("photo-gallery");
   const gallerySection = document.getElementById("gallery-section");
-  const previewToggle = document.getElementById("preview-toggle");
   const toastEl = document.getElementById("toast");
 
   const lightbox = document.getElementById("lightbox");
@@ -33,9 +29,7 @@
   const lightboxNext = document.getElementById("lightbox-next");
 
   // -------------------- STATE --------------------
-  const targetTime = new Date(cfg.targetDate).getTime();
   let isCelebrationMode = false;
-  let manualPreview = false;
   let autoFireworkTimer = null;
   let toastTimeout = null;
   let galleryItems = [];
@@ -113,11 +107,19 @@
   function hydrateContent() {
     document.title = `Happy New Year 2027, ${cfg.gfName} ❤️`;
 
-    document.getElementById("cd-badge").textContent = cfg.countdown.badge;
-    document.getElementById("cd-headline").textContent = cfg.countdown.headline;
-    document.getElementById("cd-name").textContent = cfg.gfName;
-    document.getElementById("cd-subtitle").textContent = cfg.countdown.subtitle;
-    document.getElementById("cd-locked-msg").textContent = cfg.countdown.lockedMessage;
+    document.getElementById("wc-badge").textContent = cfg.welcome.badge;
+    document.getElementById("wc-headline").textContent = cfg.welcome.headline;
+    document.getElementById("wc-name").textContent = cfg.gfName;
+    document.getElementById("wc-subtitle").textContent = cfg.welcome.subtitle;
+    document.getElementById("wc-btn-text").textContent = cfg.welcome.buttonText;
+
+    welcomeChipsEl.innerHTML = "";
+    (cfg.welcome.highlights || []).forEach((chip) => {
+      const span = document.createElement("span");
+      span.className = "welcome-chip";
+      span.innerHTML = `<span aria-hidden="true">${escapeHtml(chip.icon)}</span><span>${escapeHtml(chip.label)}</span>`;
+      welcomeChipsEl.appendChild(span);
+    });
 
     document.getElementById("rev-badge").textContent = cfg.reveal.badge;
     document.getElementById("rev-title").textContent = cfg.reveal.title;
@@ -259,10 +261,6 @@
       });
       promisesGrid.appendChild(card);
     });
-
-    if (cfg.showPreviewButton) {
-      previewToggle.hidden = false;
-    }
   }
 
   function escapeHtml(str) {
@@ -285,22 +283,18 @@
     if (isCelebrationMode) return;
     isCelebrationMode = true;
 
-    countdownView.hidden = true;
-    countdownView.classList.remove("active");
+    welcomeView.hidden = true;
+    welcomeView.classList.remove("active");
     revealView.hidden = false;
     revealView.classList.add("active");
     window.scrollTo({ top: 0, behavior: "smooth" });
-
-    if (cfg.showPreviewButton) {
-      previewToggle.textContent = "← Back to Countdown";
-    }
 
     launchVolley();
     startAutoFireworks();
   }
 
   function resetRevealState() {
-    // Re-seal the love letter envelope
+    // Re-seal the love letter card
     envelopeCard.style.display = "";
     envelopeCard.setAttribute("aria-expanded", "false");
     letterPaper.hidden = true;
@@ -314,60 +308,29 @@
     closeLightbox();
   }
 
-  function enterCountdownMode() {
+  function enterWelcomeMode() {
     isCelebrationMode = false;
     revealView.hidden = true;
     revealView.classList.remove("active");
-    countdownView.hidden = false;
-    countdownView.classList.add("active");
+    welcomeView.hidden = false;
+    welcomeView.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
     resetRevealState();
-
-    if (cfg.showPreviewButton) {
-      previewToggle.textContent = "♥ Preview Midnight Reveal";
-    }
-
     stopAutoFireworks();
   }
 
-  // -------------------- COUNTDOWN LOOP --------------------
-  function pad(num) {
-    return String(num).padStart(2, "0");
-  }
-
-  function updateCountdown() {
-    if (manualPreview) return;
-
-    const now = Date.now();
-    const diff = targetTime - now;
-
-    if (diff <= 0) {
-      daysEl.textContent = "00";
-      hoursEl.textContent = "00";
-      minutesEl.textContent = "00";
-      secondsEl.textContent = "00";
-      enterCelebrationMode();
-      return;
-    }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    daysEl.textContent = pad(days);
-    hoursEl.textContent = pad(hours);
-    minutesEl.textContent = pad(minutes);
-    secondsEl.textContent = pad(seconds);
-  }
-
   // -------------------- UI INTERACTIONS --------------------
-  lockedTeaser.addEventListener("click", (e) => {
+  openSurpriseBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    lockedTeaser.classList.remove("shake");
-    void lockedTeaser.offsetWidth;
-    lockedTeaser.classList.add("shake");
-    showToast(cfg.countdown.lockedToast);
+    const rect = openSurpriseBtn.getBoundingClientRect();
+    createHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    enterCelebrationMode();
+  });
+
+  backToCoverBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    enterWelcomeMode();
   });
 
   envelopeCard.addEventListener("click", (e) => {
@@ -387,18 +350,6 @@
     setTimeout(() => {
       createBurst(window.innerWidth * (0.2 + Math.random() * 0.6), window.innerHeight * 0.3, 45, false);
     }, 240);
-  });
-
-  previewToggle.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (!isCelebrationMode) {
-      manualPreview = true;
-      enterCelebrationMode();
-    } else {
-      manualPreview = false;
-      enterCountdownMode();
-      updateCountdown();
-    }
   });
 
   // ============================================================
@@ -667,7 +618,5 @@
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas);
 
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
   requestAnimationFrame(animate);
 })();
