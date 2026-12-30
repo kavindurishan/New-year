@@ -57,10 +57,22 @@ const SITE_CONFIG = {
     subtitle: "You made my 2026 unforgettable. Ready to step into 2027 together, Baba?",
     buttonText: "Open Your 2027 Surprise",
     highlights: [
+      { icon: "🌹", label: "A Rose Bouquet" },
       { icon: "💌", label: "A Love Letter" },
       { icon: "📸", label: "24 Memories" },
       { icon: "🤞", label: "3 Promises" }
     ]
+  },
+
+  // Interactive Rose Bouquet Gift (shown on the Celebration page!)
+  bouquet: {
+    eyebrow: "A Little Gift for You",
+    heading: "Roses for My Baba 🌹",
+    image: "images/bouquet.jpg",
+    subtitle: "Red for my love for you, white for our pure beginning in 2027.",
+    buttonText: "Accept These Roses",
+    acceptedTitle: "Roses Accepted! 🌹❤️",
+    acceptedMessage: "Every rose in this bouquet is a reason I love you, Baba. Happy New Year 2027! 🤍✨"
   },
 
   // Celebration screen text (shown when she taps to open the surprise!)
