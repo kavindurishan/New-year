@@ -305,99 +305,105 @@ body {
   font-weight: 400;
 }
 
-.countdown-grid {
-  width: 100%;
-  max-width: 540px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.8rem;
-  margin-bottom: 2.1rem;
+/* ==================== WELCOME SURPRISE COVER ==================== */
+
+.welcome-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
 }
 
-.time-card {
-  position: relative;
-  padding: 1.35rem 0.5rem 1.15rem;
-  border-radius: 20px;
-  background: var(--card-bg-strong);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.time-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 22%;
-  right: 22%;
-  height: 3px;
-  border-radius: 0 0 4px 4px;
-  background: linear-gradient(90deg, var(--red-soft), var(--red-main), var(--red-soft));
-}
-
-.time-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--card-border-strong);
-  box-shadow: var(--shadow-hover);
-}
-
-.time-value {
-  font-family: var(--font-serif);
-  font-size: clamp(2.15rem, 7vw, 3.4rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--red-main);
-  font-variant-numeric: tabular-nums;
-}
-
-.time-label {
-  margin-top: 0.55rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.locked-card {
+.welcome-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.92rem 1.5rem;
-  border-radius: 16px;
+  gap: 0.45rem;
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
+  background: var(--card-bg-strong);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 20px rgba(185, 28, 52, 0.08);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--red-deep);
+}
+
+.surprise-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.05rem 2.1rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, #e63950 0%, #c81d38 55%, #9b1328 100%);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 16px 38px rgba(200, 29, 56, 0.34),
+    0 0 0 6px rgba(230, 57, 80, 0.12);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.surprise-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 20px 44px rgba(200, 29, 56, 0.44),
+    0 0 0 9px rgba(230, 57, 80, 0.18);
+}
+
+.surprise-cta:active {
+  transform: scale(0.97);
+}
+
+.surprise-cta-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.28) 48%, transparent 72%);
+  transform: translateX(-120%);
+  animation: ctaShine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ctaShine {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+.surprise-cta-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.surprise-cta:hover .surprise-cta-arrow {
+  transform: translateX(4px);
+}
+
+.replay-btn {
+  margin-top: 1rem;
+  padding: 0.58rem 1.25rem;
+  border-radius: 999px;
   background: var(--white);
-  border: 1.5px dashed rgba(200, 29, 56, 0.38);
+  border: 1.5px solid var(--card-border-strong);
   color: var(--red-main);
   font-family: var(--font-sans);
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(200, 29, 56, 0.08);
-  transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+  box-shadow: 0 6px 18px rgba(185, 28, 52, 0.1);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.locked-card:hover {
-  background: #fff5f6;
-  border-color: var(--red-main);
+.replay-btn:hover {
+  background: var(--red-main);
+  color: var(--white);
   transform: translateY(-2px);
-}
-
-.locked-card.shake {
-  animation: gentleShake 0.45s ease;
-}
-
-@keyframes gentleShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(6px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(4px); }
-}
-
-.lock-icon {
-  display: inline-flex;
-  color: var(--red-bright);
-  flex-shrink: 0;
 }
 
 .tap-hint {
