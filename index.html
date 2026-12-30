@@ -27,11 +27,11 @@
   <!-- Main Content Wrapper -->
   <main class="stage">
 
-    <!-- ==================== STAGE 1: COUNTDOWN ==================== -->
-    <section id="countdown-view" class="view active" aria-label="New Year Countdown">
+    <!-- ==================== STAGE 1: WELCOME SURPRISE COVER ==================== -->
+    <section id="welcome-view" class="view active" aria-label="New Year 2027 Welcome">
       <div class="glass-pill fade-up">
         <span class="pill-dot"></span>
-        <span id="cd-badge">Counting Down to 2027</span>
+        <span id="wc-badge">January 1, 2027 • For You</span>
       </div>
 
       <!-- Couple Duo Portraits -->
@@ -40,7 +40,7 @@
           <div class="portrait-frame" id="cd-her-frame">
             <img id="cd-her-img" alt="Her photo" />
           </div>
-          <figcaption class="portrait-caption" id="cd-her-caption">My Favorite Person</figcaption>
+          <figcaption class="portrait-caption" id="cd-her-caption">My Favorite Smile</figcaption>
         </figure>
 
         <div class="duo-heart" aria-hidden="true">
@@ -51,50 +51,30 @@
 
         <figure class="portrait-card portrait-right">
           <div class="portrait-frame" id="cd-your-frame">
-            <img id="cd-your-img" alt="My photo" />
+            <img id="cd-your-img" alt="Our photo" />
           </div>
-          <figcaption class="portrait-caption" id="cd-your-caption">Always Yours</figcaption>
+          <figcaption class="portrait-caption" id="cd-your-caption">Us Forever</figcaption>
         </figure>
       </div>
 
       <h1 class="hero-title fade-up delay-2">
-        <span id="cd-headline">Another year of us is almost here,</span>
-        <span class="name-highlight" id="cd-name">My Love</span>
+        <span id="wc-headline">A New Year Surprise for</span>
+        <span class="name-highlight" id="wc-name">Bae ❤️🌍</span>
       </h1>
 
-      <p class="hero-subtitle fade-up delay-2" id="cd-subtitle">
-        Every second brings me closer to welcoming 2027 with you.
+      <p class="hero-subtitle fade-up delay-2" id="wc-subtitle">
+        You made my 2026 unforgettable. Ready to step into 2027 together, Baba?
       </p>
 
-      <!-- Countdown Grid -->
-      <div class="countdown-grid fade-up delay-3" role="timer" aria-live="polite">
-        <div class="time-card">
-          <div class="time-value" id="days">00</div>
-          <div class="time-label">Days</div>
-        </div>
-        <div class="time-card">
-          <div class="time-value" id="hours">00</div>
-          <div class="time-label">Hours</div>
-        </div>
-        <div class="time-card">
-          <div class="time-value" id="minutes">00</div>
-          <div class="time-label">Minutes</div>
-        </div>
-        <div class="time-card">
-          <div class="time-value" id="seconds">00</div>
-          <div class="time-label">Seconds</div>
-        </div>
-      </div>
+      <!-- What's Inside Teaser Chips -->
+      <div class="welcome-chips fade-up delay-3" id="wc-chips" aria-label="Inside this surprise"></div>
 
-      <!-- Locked Surprise Teaser -->
-      <button id="locked-teaser" class="locked-card fade-up delay-4" type="button">
-        <span class="lock-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </span>
-        <span id="cd-locked-msg">A special New Year letter unlocks at 12:00 AM</span>
+      <!-- Main Open Surprise Button -->
+      <button id="open-surprise-btn" class="surprise-cta fade-up delay-4" type="button">
+        <span class="surprise-cta-shine" aria-hidden="true"></span>
+        <span class="surprise-cta-icon" aria-hidden="true">♥</span>
+        <span id="wc-btn-text">Open Your 2027 Surprise</span>
+        <span class="surprise-cta-arrow" aria-hidden="true">→</span>
       </button>
 
       <p class="tap-hint fade-up delay-5">
@@ -200,6 +180,9 @@
 
       <footer class="reveal-footer">
         <p>♥ Tap anywhere for more red &amp; white fireworks ♥</p>
+        <button id="back-to-cover-btn" class="replay-btn" type="button">
+          ← Back to Start
+        </button>
       </footer>
     </section>
 
@@ -219,11 +202,6 @@
 
   <!-- Floating Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Optional Preview Toggle (controlled by SITE_CONFIG.showPreviewButton) -->
-  <button id="preview-toggle" class="preview-toggle" type="button" hidden>
-    ♥ Preview Midnight Reveal
-  </button>
 
   <script src="config.js"></script>
   <script src="script.js"></script>
