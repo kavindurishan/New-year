@@ -8,7 +8,6 @@
   // -------------------- DOM REFERENCES --------------------
   const introSplash = document.getElementById("intro-splash");
   const introForEl = document.getElementById("intro-for");
-  const introSkipBtn = document.getElementById("intro-skip");
   const welcomeView = document.getElementById("welcome-view");
   const revealView = document.getElementById("reveal-view");
 
@@ -668,13 +667,6 @@
 
     // Smoothly transition into the main site after ~4.6s
     introTimers.push(setTimeout(finishIntro, 4600));
-  }
-
-  if (introSkipBtn) {
-    introSkipBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      finishIntro();
-    });
   }
 
   // -------------------- INIT --------------------
