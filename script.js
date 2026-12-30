@@ -6,6 +6,9 @@
   const cfg = window.SITE_CONFIG || SITE_CONFIG;
 
   // -------------------- DOM REFERENCES --------------------
+  const introSplash = document.getElementById("intro-splash");
+  const introForEl = document.getElementById("intro-for");
+  const introSkipBtn = document.getElementById("intro-skip");
   const welcomeView = document.getElementById("welcome-view");
   const revealView = document.getElementById("reveal-view");
 
@@ -106,6 +109,9 @@
   // -------------------- HYDRATE TEXT & PHOTOS FROM CONFIG --------------------
   function hydrateContent() {
     document.title = `Happy New Year 2027, ${cfg.gfName} ❤️`;
+    if (introForEl) {
+      introForEl.textContent = `For my ${cfg.gfName}`;
+    }
 
     document.getElementById("wc-badge").textContent = cfg.welcome.badge;
     document.getElementById("wc-headline").textContent = cfg.welcome.headline;
@@ -613,10 +619,69 @@
     requestAnimationFrame(animate);
   }
 
+  // -------------------- CINEMATIC INTRO SEQUENCE --------------------
+  let introDone = false;
+  const introTimers = [];
+
+  function finishIntro() {
+    if (introDone) return;
+    introDone = true;
+    introTimers.forEach((t) => clearTimeout(t));
+
+    if (introSplash) {
+      introSplash.classList.add("fade-out");
+      setTimeout(() => {
+        introSplash.hidden = true;
+        canvas.classList.remove("above-intro");
+      }, 850);
+    } else {
+      canvas.classList.remove("above-intro");
+    }
+  }
+
+  function playIntroShow() {
+    if (!introSplash) return;
+
+    // Choreographed red & white fireworks + giant heart bursts like a mini intro video!
+    introTimers.push(setTimeout(() => {
+      launchRocket(width * 0.22, height * 0.24);
+      launchRocket(width * 0.78, height * 0.24);
+    }, 180));
+
+    introTimers.push(setTimeout(() => {
+      createHeartBurst(width * 0.5, height * 0.38);
+    }, 950));
+
+    introTimers.push(setTimeout(() => {
+      launchRocket(width * 0.3, height * 0.2);
+      launchRocket(width * 0.7, height * 0.2);
+    }, 1650));
+
+    introTimers.push(setTimeout(() => {
+      createHeartBurst(width * 0.28, height * 0.34);
+      createHeartBurst(width * 0.72, height * 0.34);
+    }, 2450));
+
+    introTimers.push(setTimeout(() => {
+      createBurst(width * 0.5, height * 0.24, 58, false);
+    }, 3250));
+
+    // Smoothly transition into the main site after ~4.6s
+    introTimers.push(setTimeout(finishIntro, 4600));
+  }
+
+  if (introSkipBtn) {
+    introSkipBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      finishIntro();
+    });
+  }
+
   // -------------------- INIT --------------------
   hydrateContent();
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas);
 
   requestAnimationFrame(animate);
+  playIntroShow();
 })();
